@@ -19,7 +19,7 @@
     "@resonance/shared": "1.0.0",
     "@sentry/node": "^10.78.0",
     "@sentry/profiling-node": "^10.78.0",
-    "@upstash/redis": "^1.41.0",
+    "@upstash/redis": "^1.41.1",
     "bullmq": "^5.81.6",
     "compression": "^1.8.2",
     "cors": "^2.8.5",
