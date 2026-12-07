@@ -1,17 +1,18 @@
-import React from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import React, { useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Badge } from '@/components/ui/Badge'
 
 const Line = ({ children, delay }) => {
+  const ref = useRef(null)
   const reduce = useReducedMotion()
+  const inView = useInView(ref, { once: true, amount: 0.4 })
 
   return (
-    <span className="block overflow-hidden">
+    <span ref={ref} className="block overflow-hidden">
       <motion.span
         className="block"
-        initial={reduce ? false : { y: '105%', opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
+        initial={false}
+        animate={inView || reduce ? { y: 0, opacity: 1 } : { y: '105%', opacity: 0 }}
         transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
