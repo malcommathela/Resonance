@@ -1,9 +1,10 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { Suspense } from 'react'
+
+const FuzzyCritterFooter = React.lazy(() => import('./FuzzyCritterFooter'))
 
 const COLUMNS = [
   {
-    heading: 'Product',
+    title: 'Product',
     links: [
       { label: 'Architecture Designer', href: '#capabilities' },
       { label: 'System Simulation', href: '#showcase' },
@@ -14,7 +15,7 @@ const COLUMNS = [
     ],
   },
   {
-    heading: 'Solutions',
+    title: 'Solutions',
     links: [
       { label: 'Microservices', href: '#capabilities' },
       { label: 'Cloud Architecture', href: '#capabilities' },
@@ -24,54 +25,41 @@ const COLUMNS = [
     ],
   },
   {
-    heading: 'Company',
+    title: 'Company',
     links: [
       { label: 'About', href: '#introduction' },
       { label: 'Careers', href: '#' },
       { label: 'Blog', href: '#' },
       { label: 'Contact', href: '#' },
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' },
     ],
   },
 ]
 
-export const LandingFooter = () => (
-  <footer className="mt-20 bg-[var(--landing-footer-bg)] px-5 pb-[60px] pt-20">
-    <div className="mx-auto w-full max-w-[1152px]">
-      <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-        <div className="col-span-2 md:col-span-1">
-          <Link to="/landing" className="text-base font-normal leading-5 tracking-[-0.5px] text-[var(--landing-ink)]">
-            Resonance
-          </Link>
-          <div className="mt-[18px] text-xs leading-4 text-[var(--landing-footer-ink)]">Copyright © 2025 Resonance. All rights reserved.</div>
-          <div className="mt-4 text-xs leading-4 text-[var(--landing-footer-ink)]">
-            Designed by <a href="#" className="underline underline-offset-2">4D Design</a>
-          </div>
-          <div className="mt-[30px] inline-flex items-center gap-[7px] rounded-lg border border-[var(--landing-badge-border)] px-2.5 py-[5px] text-xs leading-4 text-[var(--landing-footer-ink)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--landing-green)]" />
-            v1.0.0
-          </div>
-        </div>
+const LEGAL = [
+  { label: 'Privacy Policy', href: '#' },
+  { label: 'Terms of Service', href: '#' },
+]
 
-        {COLUMNS.map((column) => (
-          <div key={column.heading}>
-            <div className="mb-[25px] text-xs font-normal leading-4 text-[var(--landing-footer-heading)]">{column.heading}</div>
-            <ul className="flex list-none flex-col gap-[13px]">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-xs leading-4 text-[var(--landing-footer-ink)] transition-colors hover:text-[var(--landing-ink)]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </footer>
+const CRITTERS = [
+  { shape: 'cloud', colors: ['#e3743a', '#ffd9c2'], eyes: 'dashes', size: 1.08 },
+  { shape: 'flower', colors: ['#c05a86', '#fad9f2'], eyes: 'short', size: 0.86 },
+  { shape: 'cube', colors: ['#2e7ed6', '#d9f4f5'], eyes: 'pills', size: 1.22 },
+  { shape: 'triangle', colors: ['#e5484d', '#ffa89c'], eyes: 'short', size: 1.05 },
+  { shape: 'bean', colors: ['#28a765', '#d4edc5'], eyes: 'big', size: 0.96 },
+  { shape: 'puff', colors: ['#8a6fd4', '#e7ddfa'], eyes: 'pills', size: 0.95 },
+]
+
+export const LandingFooter = () => (
+  <Suspense fallback={<div className="h-[420px] border-t border-[var(--landing-badge-border)] bg-[var(--landing-bg)]" />}>
+    <FuzzyCritterFooter
+      wordmark="Resonance"
+      name="Resonance"
+      tagline="AI-powered architecture intelligence, simulation, and optimization."
+      columns={COLUMNS}
+      legal={LEGAL}
+      copyright="Copyright © 2025 Resonance. All rights reserved."
+      critters={CRITTERS}
+      dropLabel="Drop them again"
+    />
+  </Suspense>
 )
