@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Cloud, Cpu, Database, FileText, Layers, Zap } from 'lucide-react'
@@ -12,6 +11,7 @@ import {
   OrangeUnderline,
   StatusColumn,
 } from './LandingPrimitives'
+import { LogoCloud } from './LogoCloud'
 
 const PATHS = [
   'M 388 125 L 716 125',
@@ -123,6 +123,13 @@ export const HeroSection = () => {
           <div className="pointer-events-none absolute inset-y-0 right-0 z-[6] hidden w-40 bg-gradient-to-l from-[var(--landing-bg)] to-transparent md:block" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] hidden h-[200px] bg-gradient-to-t from-[var(--landing-bg)] to-transparent md:block" />
         </CanvasSurface>
+      </div>
+
+      <div className="mx-auto mt-16 w-full max-w-[1104px] md:mt-20">
+        <h2 className="mb-6 text-center text-lg font-medium tracking-tight text-[var(--landing-muted)] md:text-2xl">
+          Companies we <span className="font-semibold text-[var(--landing-orange)]">collaborate</span> with.
+        </h2>
+        <LogoCloud />
       </div>
     </section>
   )
