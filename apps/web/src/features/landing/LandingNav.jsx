@@ -25,7 +25,7 @@ export const LandingNav = () => (
           <a
             key={link.label}
             href={link.href}
-            className="relative inline-flex items-center gap-1 py-1 text-xs leading-4 text-[var(--landing-ink-dark)] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--landing-ink-dark)] after:transition-transform after:duration-150 hover:after:scale-x-100"
+            className="relative inline-flex items-center gap-1 py-1 text-xs leading-4 text-[var(--landing-ink-dark)] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--landing-ink-dark)] after:transition-transform after:duration-150 after:content-[''] hover:after:scale-x-100"
           >
             {link.label}
             {link.chevron ? <ChevronDown className="h-3 w-3" strokeWidth={1.75} /> : null}
