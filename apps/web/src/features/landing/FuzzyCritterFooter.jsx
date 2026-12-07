@@ -36,10 +36,23 @@ const CSS =
   ".fcf-haze i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 0%,transparent 45%);mask-image:linear-gradient(#000 0%,transparent 45%)}" +
   ".fcf-haze::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--landing-bg),transparent 38%)}" +
   ".fcf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}" +
+  ".fcf-plush{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 2% 2.5%}" +
+  ".fcf-plush-body{position:relative;display:block;flex:0 0 auto;width:calc(clamp(44px,9.5vw,150px)*var(--fcf-scale,1));height:calc(clamp(40px,8.5vw,135px)*var(--fcf-scale,1));background:radial-gradient(circle at 36% 28%,var(--fcf-tip),var(--fcf-root) 68%);box-shadow:inset -6px -8px 14px rgba(0,0,0,.18),inset 6px 6px 12px rgba(255,255,255,.2),0 10px 22px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.16);transform-origin:50% 100%;animation:fcf-plush-bob 3.4s ease-in-out infinite;animation-delay:var(--fcf-delay)}" +
+  ".fcf-plush-cloud{border-radius:48% 52% 44% 56%/58% 46% 54% 42%}" +
+  ".fcf-plush-flower{border-radius:38% 62% 42% 58%/48% 38% 62% 52%}" +
+  ".fcf-plush-cube{border-radius:26%}" +
+  ".fcf-plush-triangle{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}" +
+  ".fcf-plush-bean{border-radius:50% 50% 38% 38%/62% 62% 38% 38%}" +
+  ".fcf-plush-puff{border-radius:52% 48% 44% 56%/64% 60% 40% 36%}" +
+  ".fcf-plush-eye{position:absolute;top:40%;width:13%;height:22%;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}" +
+  ".fcf-plush-eye-l{left:30%}" +
+  ".fcf-plush-eye-r{right:30%}" +
+  ".fcf-plush-triangle .fcf-plush-eye{top:56%}" +
+  "@keyframes fcf-plush-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}" +
   "@media (hover:hover) and (pointer:fine){.fcf-root.fcf-over{cursor:grab}}" +
   ".fcf-root.fcf-grab,.fcf-root.fcf-grab *{cursor:grabbing !important;user-select:none;-webkit-user-select:none}" +
   "@media (max-width:760px){.fcf-top{grid-template-columns:minmax(0,1fr);gap:36px}.fcf-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}" +
-  "@media (prefers-reduced-motion:reduce){.fcf-stage,.fcf-link,.fcf-again{transition:none}}"
+  "@media (prefers-reduced-motion:reduce){.fcf-stage,.fcf-link,.fcf-again{transition:none}.fcf-plush-body{animation:none}}"
 
 const DEFAULT_COLUMNS = [
   { title: 'Product', links: [{ label: 'Overview', href: '#' }, { label: 'Pricing', href: '#' }, { label: 'Changelog', href: '#' }, { label: 'Roadmap', href: '#' }] },
@@ -340,21 +353,48 @@ export default function FuzzyCritterFooter({
   const live = React.useRef({ onDrop, onCritterClick, sound, volume })
   live.current = { onDrop, onCritterClick, sound, volume }
   const [ready, setReady] = React.useState(false)
+  const [fallback, setFallback] = React.useState(false)
 
   React.useEffect(() => {
     const root = rootRef.current, stage = stageRef.current
     if (!root || !stage) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setFallback(false)
+
+    const layout = () => {
+      const row = root.querySelector('.fcf-bottom')
+      const word = wordRef.current, haze = hazeRef.current
+      if (!row) return
+      const top = row.offsetTop + row.offsetHeight + 6
+      stage.style.top = top + 'px'
+      if (haze) {
+        haze.style.top = top + 'px'
+        haze.style.height = Math.max(36, (word ? word.offsetTop : top + 150) - top - 4) + 'px'
+      }
+    }
+    layout()
+
     let gl
     try {
       gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     } catch {
-      return
+      console.warn('FuzzyCritterFooter: WebGL unavailable, showing the 2D critters.')
+      const ro = new ResizeObserver(layout)
+      ro.observe(root)
+      ro.observe(stage)
+      setFallback(true)
+      setReady(true)
+      return () => ro.disconnect()
     }
     gl.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
     gl.setClearColor(0x000000, 0)
     gl.domElement.className = 'fcf-canvas'
     stage.appendChild(gl.domElement)
+    const lost = () => {
+      gl.domElement.style.display = 'none'
+      setFallback(true)
+    }
+    gl.domElement.addEventListener('webglcontextlost', lost)
     const scene = new THREE.Scene()
     const cam = new THREE.OrthographicCamera(0, 1, 1, 0, -2000, 2000)
     cam.position.z = 1000
@@ -362,16 +402,7 @@ export default function FuzzyCritterFooter({
     let unit = 100
 
     const place = () => {
-      const row = root.querySelector('.fcf-bottom')
-      const word = wordRef.current, haze = hazeRef.current
-      if (row) {
-        const top = row.offsetTop + row.offsetHeight + 6
-        stage.style.top = top + 'px'
-        if (haze) {
-          haze.style.top = top + 'px'
-          haze.style.height = Math.max(36, (word ? word.offsetTop : top + 150) - top - 4) + 'px'
-        }
-      }
+      layout()
       world.w = Math.max(1, stage.clientWidth)
       world.h = Math.max(1, stage.clientHeight)
       gl.setSize(world.w, world.h, false)
@@ -788,6 +819,7 @@ export default function FuzzyCritterFooter({
         else mat?.dispose()
       })
       blob.dispose()
+      gl.domElement.removeEventListener('webglcontextlost', lost)
       gl.dispose()
       gl.forceContextLoss()
       gl.domElement.remove()
@@ -877,7 +909,7 @@ export default function FuzzyCritterFooter({
           {legal.map((l) => (
             <a key={l.label} className="fcf-link" href={l.href}>{l.label}</a>
           ))}
-          {dropLabel ? (
+          {dropLabel && !fallback ? (
             <button type="button" className="fcf-again" onClick={() => dropRef.current()}>{dropLabel}</button>
           ) : null}
         </span>
@@ -887,7 +919,27 @@ export default function FuzzyCritterFooter({
           <span key={i} className="fcf-ch" aria-hidden="true">{ch}</span>
         ))}
       </div>
-      <div ref={stageRef} className={'fcf-stage' + (ready ? ' fcf-ready' : '')} aria-hidden="true" />
+      <div ref={stageRef} className={'fcf-stage' + (ready ? ' fcf-ready' : '')} aria-hidden="true">
+        {fallback ? (
+          <div className="fcf-plush">
+            {critters.map((spec, i) => (
+              <span
+                key={`${spec.shape}-${i}`}
+                className={'fcf-plush-body fcf-plush-' + spec.shape}
+                style={{
+                  '--fcf-root': spec.colors[0],
+                  '--fcf-tip': spec.colors[1],
+                  '--fcf-scale': String(spec.size ?? 1),
+                  '--fcf-delay': (i * 0.18).toFixed(2) + 's',
+                }}
+              >
+                <i className="fcf-plush-eye fcf-plush-eye-l" />
+                <i className="fcf-plush-eye fcf-plush-eye-r" />
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
       <div ref={hazeRef} className="fcf-haze" aria-hidden="true"><i /><i /><i /></div>
       <p className="fcf-sr">Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop.</p>
     </footer>
