@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Slot } from '@radix-ui/react-slot'
+import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva } from 'class-variance-authority'
 import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -62,10 +62,10 @@ export const Button = React.forwardRef(
       >
         {loading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          Icon && <Icon className="h-4 w-4" />
-        )}
-        {children}
+        ) : Icon ? (
+          <Icon className="h-4 w-4" />
+        ) : null}
+        <Slottable>{children}</Slottable>
       </Comp>
     )
   }

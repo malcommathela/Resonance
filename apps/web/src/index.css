@@ -148,6 +148,52 @@
   }
 }
 
+.landing-root {
+  --landing-bg: #030003;
+  --landing-footer-bg: #050005;
+  --landing-white: #ffffff;
+  --landing-canvas: #fafafa;
+  --landing-node: #f6f6f8;
+  --landing-ink: #fafafa;
+  --landing-ink-dark: #080808;
+  --landing-ink-black: #000000;
+  --landing-body: #666666;
+  --landing-footer-ink: #777777;
+  --landing-muted: #aaaaaa;
+  --landing-muted-strong: #999999;
+  --landing-tab-idle: #888888;
+  --landing-footer-heading: #858585;
+  --landing-badge-border: #444444;
+  --landing-orange: #ef702a;
+  --landing-orange-border: #df864b;
+  --landing-orange-btn: #e3743a;
+  --landing-orange-tab: #e67d42;
+  --landing-rule: #ececec;
+  --landing-tile: #f8f8fa;
+  --landing-tile-border: #eeeeee;
+  --landing-tile-ring: #f1f1f3;
+  --landing-icon: #222222;
+  --landing-grid: #e7e7e9;
+  --landing-connector: #c9c9c9;
+  --landing-node-label: #555555;
+  --landing-node-title: #454545;
+  --landing-readout: #484848;
+  --landing-node-border: #e4e4e4;
+  --landing-canvas-border: #dddddd;
+  --landing-step-divider: rgba(238, 238, 238, 0.22);
+  --landing-tab-track: #e5e5e5;
+  --landing-tab-track-border: #e2e2e2;
+  --landing-dark-btn: #262626;
+  --landing-aqua: #d9f4f5;
+  --landing-pink: #fad9f2;
+  --landing-yellow: #fff2cf;
+  --landing-mint: #d4edc5;
+  --landing-violet: #e7ddfa;
+  --landing-green: #28a765;
+  --landing-red: #e5484d;
+  --landing-glow: #379486;
+}
+
 @layer components {
   .glass-panel {
     background-color: rgba(var(--bg-elevated-rgb), 0.8);
