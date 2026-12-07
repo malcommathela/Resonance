@@ -17,6 +17,7 @@ import { ReportPage } from '@/pages/ReportPage'
 import { Team } from '@/pages/Team'
 import { TeamOverview } from '@/pages/TeamOverview'
 import { InviteAcceptPage } from '@/pages/InviteAcceptPage'
+import { LandingPage } from '@/features/landing/LandingPage'
 import ErrorBoundary from '@/components/ErrorBoundary'
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
       <ErrorBoundary>
         <Routes>
           <Route path="team/invite" element={<InviteAcceptPage />} />
+          <Route path="/landing" element={<LandingPage />} />
           <Route
             path="/login"
             element={isSignedIn ? <Navigate to="/" replace /> : <Login />}
@@ -47,10 +49,9 @@ export default function App() {
             element={isSignedIn ? <Navigate to="/" replace /> : <Login mode="signUp" />}
           />
 
-          {/* Home — AI chat landing; renders its own chrome (top nav / chat sidebar) */}
           <Route
             path="/"
-            element={isSignedIn ? <Home /> : <Navigate to="/login" replace />}
+            element={isSignedIn ? <Home /> : <LandingPage />}
           />
 
           <Route element={isSignedIn ? <AppShell /> : <Navigate to="/login" replace />}>
